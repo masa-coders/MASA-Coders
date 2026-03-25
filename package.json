@@ -1,0 +1,43 @@
+{
+  "name": "masa-coders",
+  "version": "1.0.0",
+  "description": "MASA Coders - Your dreams Our codes",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "smoke:api": "node scripts/smoke-api.mjs",
+    "smoke:api:strict": "SMOKE_STRICT=true node scripts/smoke-api.mjs",
+    "db:link": "SUPABASE_PROJECT_REF=$(grep '^SUPABASE_PROJECT_REF=' .env.local | cut -d '=' -f2) && SUPABASE_ACCESS_TOKEN=$(grep '^SUPABASE_ACCESS_TOKEN=' .env.local | cut -d '=' -f2) && SUPABASE_ACCESS_TOKEN=\"$SUPABASE_ACCESS_TOKEN\" npx -y supabase link --project-ref \"$SUPABASE_PROJECT_REF\"",
+    "db:migrate": "npm run db:link && SUPABASE_ACCESS_TOKEN=$(grep '^SUPABASE_ACCESS_TOKEN=' .env.local | cut -d '=' -f2) && SUPABASE_ACCESS_TOKEN=\"$SUPABASE_ACCESS_TOKEN\" npx -y supabase db push",
+    "db:migrate:file": "npx -y supabase migration up"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.38.0",
+    "axios": "^1.6.0",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.3.1",
+    "framer-motion": "^10.16.0",
+    "jsonwebtoken": "^9.0.3",
+    "next": "^14.0.0",
+    "nodemailer": "^8.0.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwindcss": "^3.3.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^20.5.0",
+    "@types/nodemailer": "^7.0.11",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/uuid": "^10.0.0",
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.29",
+    "typescript": "^5.2.0"
+  }
+}

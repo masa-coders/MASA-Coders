@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --bg-900: #060f1d;
+  --bg-800: #0d1a2e;
+  --bg-700: #16263f;
+  --text-100: #f8fafc;
+  --text-300: #cbd5e1;
+  --brand-500: #1d9bf0;
+  --brand-600: #0f7ad6;
+  --mint-500: #2dd4bf;
+  --ring-color: rgba(45, 212, 191, 0.35);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -44px;
+  z-index: 1000;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background-color: var(--bg-900);
+  color: var(--text-100);
+  line-height: 1.5;
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(29, 155, 240, 0.2), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(45, 212, 191, 0.16), transparent 26%),
+    linear-gradient(180deg, var(--bg-800) 0%, var(--bg-900) 58%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1527;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--brand-500), var(--mint-500));
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--brand-600), #14b8a6);
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(29, 155, 240, 0.35);
+  color: #ffffff;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes floatGlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  transition: all 180ms ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring-color), 0 0 0 6px rgba(6, 15, 29, 0.88);
+}
+
+input,
+textarea,
+select {
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.65);
+  color: var(--text-100);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(203, 213, 225, 0.72);
+}
+
+/* Utility Classes */
+.glass-effect {
+  background: linear-gradient(160deg, rgba(13, 26, 46, 0.78), rgba(8, 14, 27, 0.78));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 20px 45px rgba(3, 8, 20, 0.36);
+}
+
+.gradient-text {
+  background: linear-gradient(125deg, var(--brand-500), var(--mint-500));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-shadow {
+  box-shadow: 0 16px 30px rgba(2, 6, 23, 0.3);
+}
+
+.section-shell {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 1.5rem;
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.46));
+  box-shadow: 0 24px 48px rgba(2, 6, 23, 0.35);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+  color: #fff;
+  border: 1px solid rgba(125, 211, 252, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(29, 155, 240, 0.28);
+}
+
+.btn-primary:focus-visible,
+.btn-outline:focus-visible {
+  box-shadow: 0 0 0 3px var(--ring-color), 0 0 0 6px rgba(6, 15, 29, 0.88);
+}
+
+.btn-outline {
+  border: 1px solid rgba(45, 212, 191, 0.6);
+  color: #99f6e4;
+  background: rgba(15, 23, 42, 0.42);
+}
+
+.btn-outline:hover {
+  background: rgba(45, 212, 191, 0.12);
+  color: #ffffff;
+}
+
+.floating-glow {
+  animation: floatGlow 5s ease-in-out infinite;
+}
+
+@media (max-width: 640px) {
+  body {
+    background-image:
+      radial-gradient(circle at 8% -4%, rgba(29, 155, 240, 0.2), transparent 30%),
+      radial-gradient(circle at 88% 10%, rgba(45, 212, 191, 0.13), transparent 28%),
+      linear-gradient(180deg, var(--bg-800) 0%, var(--bg-900) 65%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
