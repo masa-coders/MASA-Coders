@@ -469,7 +469,7 @@ In Vercel dashboard:
 ## 📧 Support & Contact
 
 For questions or support:
-- Email: hello@masacoders.com
+- Email: masacoders@gmail.com
 - Website: https://masacoders.com
 
 ## 📄 License
